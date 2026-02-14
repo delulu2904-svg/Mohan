@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter for Mohan ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --rose: #e91e63;
+            --deep-rose: #c2185b;
+            --cream: #fff5f7;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--cream);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Floating Background Hearts */
+        .bg-heart {
+            position: absolute;
+            color: rgba(233, 30, 99, 0.2);
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 1;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Initial Question Box */
+        #questionBox {
+            background: white;
+            padding: 40px 60px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            text-align: center;
+            z-index: 10;
+            border: 2px solid var(--rose);
+        }
+
+        h1 { color: var(--rose); margin-bottom: 30px; font-size: 2.2rem; }
+
+        .btn-wrap {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            height: 60px;
+            align-items: center;
+        }
+
+        .main-btn {
+            padding: 12px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #yesBtn { background: var(--rose); color: white; box-shadow: 0 10px 20px rgba(233, 30, 99, 0.3); }
+        #yesBtn:hover { transform: scale(1.1); }
+        #noBtn { background: #9e9e9e; color: white; position: relative; }
+
+        /* Stage 2: The Letter Area */
+        #letterArea {
+            display: none;
+            text-align: center;
+            z-index: 10;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .envelope {
+            font-size: 100px;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Symbols Menu */
+        .symbols-menu {
+            display: none;
+            gap: 40px;
+            justify-content: center;
+            background: white;
+            padding: 20px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .symbol {
+            font-size: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .symbol:hover { transform: scale(1.3); }
+
+        /* Content Card */
+        #contentDisplay {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            position: relative;
+            margin: 20px;
+            animation: popIn 0.5s forwards;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--rose);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .hidden { display: none; }
+        img, video { width: 100%; border-radius: 15px; }
+
+        .tamil-note {
+            text-align: left;
+            line-height: 1.8;
+            color: #444;
+            font-size: 1.1rem;
+            padding: 10px;
+            border-left: 5px solid var(--rose);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="questionBox">
+        <h1>Will you be mine? ❤️</h1>
+        <div class="btn-wrap">
+            <button id="yesBtn" class="main-btn">Yes</button>
+            <button id="noBtn" class="main-btn">No</button>
+        </div>
+    </div>
+
+    <div id="letterArea">
+        <div class="envelope" id="env">✉️</div>
+        <p id="hint">Click to open your letter, Mohan</p>
+
+        <div class="symbols-menu" id="menu">
+            <div class="symbol" onclick="show('pic')">❤️</div>
+            <div class="symbol" onclick="show('msg')">📝</div>
+            <div class="symbol" onclick="show('vid')">🎥</div>
+        </div>
+
+        <div id="contentDisplay">
+            <button class="close-btn" onclick="hideAll()">✕</button>
+            
+            <div id="pic" class="hidden">
+                <img src="photo.jpg"alt="Memory">
+            </div>
+
+            <div id="msg" class="hidden">
+                <div class="tamil-note">
+                    Hi kanna, eppadi irukka? Naa yaarunu unakku vena theriyama irukkalam but Pala naal thalli ninnu unna pathute irundhuruken. Un kitta direct pesura alavuku Enakku innum dhairiyam varala. un manasula enna irukkunu enakku theriyum but kadaisivara ippadi oruthi irukkane unakku theriyama poita. Ippo unna pakkura dhoorathulayum nee illa. Thirumba unna meet pannuvana, pesa chance kadaikuma? Future pathi enakku theriyadhu but this is just a reminder that you are not alone there is someone who really cares.❤️
+                </div>
+            </div>
+
+            <div id="vid" class="hidden">
+                <h3 style="color: var(--rose);">Will you come with me? 🫴</h3>
+                <video controls id="mainVid">
+                    <source src="video.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Background Animation
+        function createBgHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createBgHeart, 500);
+
+        // 2. Button Logic
+        const no = document.getElementById('noBtn');
+        const yes = document.getElementById('yesBtn');
+        
+        no.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - no.offsetWidth);
+            const y = Math.random() * (window.innerHeight - no.offsetHeight);
+            no.style.position = 'fixed';
+            no.style.left = x + 'px';
+            no.style.top = y + 'px';
+        });
+
+        yes.addEventListener('click', () => {
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#e91e63', '#ffffff'] });
+            document.getElementById('questionBox').style.display = 'none';
+            document.getElementById('letterArea').style.display = 'block';
+        });
+
+        // 3. Envelope Logic
+        document.getElementById('env').addEventListener('click', function() {
+            this.style.display = 'none';
+            document.getElementById('hint').style.display = 'none';
+            document.getElementById('menu').style.display = 'flex';
+        });
+
+        // 4. Content Logic
+        function show(id) {
+            document.getElementById('contentDisplay').style.display = 'block';
+            document.getElementById('menu').style.display = 'none';
+            document.getElementById('pic').classList.add('hidden');
+            document.getElementById('msg').classList.add('hidden');
+            document.getElementById('vid').classList.add('hidden');
+            document.getElementById(id).classList.remove('hidden');
+            if(id === 'vid') document.getElementById('mainVid').play();
+        }
+
+        function hideAll() {
+            document.getElementById('contentDisplay').style.display = 'none';
+            document.getElementById('menu').style.display = 'flex';
+            document.getElementById('mainVid').pause();
+        }
+    </script>
+</body>
+</html>
